@@ -7,9 +7,10 @@ import {Gauge , Clock , ShoppingBasket , SearchCheck , BookOpen} from 'lucide-re
 
 
 
+
 const Results = () => {
     const navigate = useNavigate();
-
+    
     
      const ingredients = useSelector((state)=>state.recipe.ingredients);
      const recipesData = useSelector((state) => state.recipe.recipes);
@@ -53,11 +54,11 @@ const filteredRecipes = recipes.filter((recipe) => {
     strokeWidth={2}
     className="shrink-0 text-[#F28C28] max-[600px]:h-6 max-[600px]:w-6"
   />
-  Recipes for You
+  Recipes For You
 </h1>
 
     <p className="font-['Inter'] text-base leading-6 text-[#AAB6C6] mt-3 max-[600px]:text-sm max-[600px]:leading-[22px]">
-      Here are some delicious recipes based on your ingredients.
+      Here are the recipes you can make with your ingredients.
     </p>
 
     <div className="mt-16 max-[600px]:mt-10">
@@ -131,7 +132,7 @@ const filteredRecipes = recipes.filter((recipe) => {
     </div>
     <div className="w-full mt-8 grid grid-cols-3 gap-6 items-stretch max-[900px]:grid-cols-2 max-[900px]:gap-5 max-[600px]:grid-cols-1 max-[600px]:gap-5 max-[600px]:mt-6">
 {filteredRecipes.length === 0 ? (
-  <p className="col-span-full px-5 py-[30px] bg-[#101F33] border border-[#35445A] rounded-xl font-['Inter'] text-[15px] text-[#AAB6C6] text-center">No recipes found.</p>
+  <p className="col-span-full px-5 py-[30px] bg-[#101F33] border border-[#35445A] rounded-xl font-['Inter'] text-[15px] text-[#AAB6C6] text-center">No recipes found. Try changing your filters.</p>
 ) : (
   filteredRecipes.map((recipe, index) => (
     <RecipeCard

@@ -1,0 +1,22 @@
+{
+  "name": "smartchef",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skdivyaakannan/SmartChef.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/skdivyaakannan/SmartChef/issues"
+  },
+  "homepage": "https://github.com/skdivyaakannan/SmartChef#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}

@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 import ExploreRecipes from './pages/ExploreRecipes';
 
 
+
 const ScrollToSection = () => {
   const location = useLocation();
 
@@ -28,23 +29,40 @@ const ScrollToSection = () => {
   return null;
 };
 
+const AppLayout = () => {
+  const location = useLocation();
+
+  
+
+  return (
+    <>
+      <div className="flex items-center justify-center gap-4 px-5 my-8 max-[768px]:flex-wrap">
+        <Navbar isHome={location.pathname === '/'} />
+
+        
+      </div>
+
+      <ScrollToSection />
+
+      <Routes>
+        <Route path='/' element={<Home />} />
+        <Route path='/results' element={<Results />} />
+        <Route path='/recipe-details' element={<RecipeDetails />} />
+        <Route path='/recipe-alternatives' element={<IngredientAlternatives />} />
+        <Route path='/favorites' element={<Favorites />} />
+        <Route path='/explore' element={<ExploreRecipes />} />
+      </Routes>
+    </>
+  );
+};
+
 
 const App = () => {
   return (
     <BrowserRouter>
-    <ScrollToSection/>
-    <Navbar/>
-    <Routes>
-      <Route path='/' element={<Home/>}/>
-      <Route path='/results' element={<Results/>}/>
-      <Route path='/recipe-details' element={<RecipeDetails/>}/>
-      <Route path='/recipe-alternatives' element={<IngredientAlternatives/>}/>
-      <Route path='/favorites' element={<Favorites/>}/>
-      <Route path='/explore' element={<ExploreRecipes/>}/>
-
-    </Routes>
+      <AppLayout />
     </BrowserRouter>
-  )
-}
+  );
+};
 
-export default App
+export default App;

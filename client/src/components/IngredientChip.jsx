@@ -12,7 +12,8 @@ const IngredientChip = ({ name, onRemove, showRemove = true }) => {
 
       {showRemove && (
         <button
-          className="border-0 bg-transparent text-[#F28C28] text-lg font-semibold cursor-pointer transition-colors duration-300 ease-[ease] hover:text-[#FFAA4C] focus-visible:outline-2 focus-visible:outline-[#FFAA4C] focus-visible:outline-offset-[3px] focus-visible:rounded-[3px] motion-reduce:transition-none"
+        aria-label={`Remove ${name}`}
+          className="border-0 bg-transparent text-[#F28C28] text-lg font-semibold cursor-pointer  hover:text-[#FFAA4C] focus-visible:outline-2 focus-visible:outline-[#FFAA4C] focus-visible:outline-offset-[3px] focus-visible:rounded-[3px] motion-reduce:transition-none"
           onClick={() => onRemove(name)}
         >
           x

@@ -10,6 +10,7 @@ const {
 
 
 
+//generate button in home page
 const generateRecipes = async (req, res) => {
     try {
         const { ingredients } = req.body;
@@ -119,7 +120,9 @@ const generateHomeRecipes = async (req, res) => {
 
 const generateExploreRecipes = async (req, res) => {
     try {
-        const result = await generateExploreRecipesFromAI(15, 'explore');
+        
+
+        const result = await generateExploreRecipesFromAI(15,'explore');
 
         if (
             !Array.isArray(result?.recipes) ||
@@ -142,7 +145,6 @@ const generateExploreRecipes = async (req, res) => {
         });
     }
 };
-
 
 const generateExploreRecipeDetails = async (req, res) => {
     try {
@@ -207,7 +209,7 @@ const generateExploreSearchRecipes = async (req, res) => {
 
         if (
             !Array.isArray(result?.recipes) ||
-            result.recipes.length !== 6
+            result.recipes.length > 6
         ) {
             throw new Error('AI did not return exactly 6 recipes.');
         }

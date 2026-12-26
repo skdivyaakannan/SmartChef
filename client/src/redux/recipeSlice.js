@@ -6,7 +6,8 @@ const initialState ={
     recipes: [],
     selectedRecipe :null,
     homeExploreRecipes:[],
-    favorites:[]
+    favorites:[],
+    
 }
 
 const recipeSlice = createSlice({
@@ -51,7 +52,8 @@ const recipeSlice = createSlice({
         },
         setHomeExploreRecipes:(state,action)=>{
             state.homeExploreRecipes = action.payload;        
-        }
+        },
+        
     }
 });
 

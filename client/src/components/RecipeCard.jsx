@@ -5,7 +5,9 @@ import { setSelectedRecipe ,addFavorite,removeFavorite} from '../redux/recipeSli
 import RecipeImage from './RecipeImage';
 import {Heart} from 'lucide-react';
 
+
 const RecipeCard = ({title,description,time,difficulty,recipe,requiresDetails=false}) => {
+
 const navigate = useNavigate();
 const dispatch = useDispatch();
 
@@ -45,7 +47,7 @@ const handleViewRecipe=async()=>{
     });
 
     const data = await response.json();
-    console.log(data,"explore page 15 recipes(1 recipe data)");
+    console.log(data,"recipe card full details..");
     if(!response.ok){
       throw new Error(data.message || 'Failed to generate recipe details.');
     }
@@ -53,7 +55,7 @@ const handleViewRecipe=async()=>{
     navigate('/recipe-details');
   }catch(error){
     console.error('Full recipe generation error:',error);
-    alert('Unable to generate recipe details.Please try again.');
+     alert('Unable to generate recipe details. Please try again.');
   }finally{
     setLoadingDetails(false);
 }
@@ -87,12 +89,14 @@ const handleViewRecipe=async()=>{
                 <h3 className="font-['Inter'] text-xl max-[600px]:text-[18px] font-semibold text-[#F5F7FA] m-0">{title}</h3>
                 <p className="font-['Inter'] text-sm leading-5 text-[#AAB6C6] mt-2">{description}</p>
                 <div className="flex justify-center items-center flex-nowrap gap-x-[18px] mt-auto pt-3 font-['Inter'] text-sm text-[#AAB6C6]">
-                    <span className="whitespace-nowrap">{time} mins</span>
-                    <span className="whitespace-nowrap">{difficulty}</span>
+                    <span className="whitespace-nowrap">{time} minutes</span>
+                    <span className="whitespace-nowrap">
+            {difficulty}
+</span>
                 </div>
                 <button onClick={handleViewRecipe} disabled={loadingDetails}
                 className="w-full min-h-[48px] mt-4 shrink-0 bg-[#F28C28] text-[#071323] border border-[#F28C28] rounded-lg font-['Inter'] text-base font-semibold cursor-pointer transition-all duration-300 ease-in-out hover:bg-[#FFAA4C] hover:border-[#FFAA4C] hover:-translate-y-[2px] hover:shadow-[0_5px_14px_rgba(242,140,40,0.2)] focus-visible:outline-2 focus-visible:outline-[#FFAA4C] focus-visible:outline-offset-[3px] motion-reduce:transition-none">
-                  {loadingDetails ? 'Generating...' : 'View Recipe'}
+                  {loadingDetails ? 'Generating' : 'View Recipe'}
                 </button>
             </div>
     </div>

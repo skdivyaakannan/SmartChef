@@ -3,6 +3,7 @@ const cors = require('cors');
 require('dotenv').config();
 const recipeRoutes = require('./routes/recipeRoutes');
 
+
 const app = express();
 
 
@@ -10,7 +11,9 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use('/api/recipes',recipeRoutes);
+app.use('/api/recipes',recipeRoutes); 
+
+
 
 app.get('/',(req,res)=>{
     res.send('SmartChef API is running!');

@@ -3,11 +3,11 @@ import { useSelector } from 'react-redux';
 import RecipeImage from '../components/RecipeImage';
 import { Lightbulb,Clock,Users,Gauge,Carrot,BookOpen } from 'lucide-react';
 
+
 const RecipeDetails = () => {
     const navigate = useNavigate();
-
     const recipe = useSelector((state) => state.recipe.selectedRecipe);
-    console.log(recipe,"1 recipe details from explore recipe")
+    
 
     return (
 
@@ -27,26 +27,26 @@ const RecipeDetails = () => {
                     <div className='flex flex-wrap gap-10 mt-6 max-[900px]:gap-6 max-[600px]:gap-5 max-[600px]:mt-5'>
                         <span className="flex flex-col gap-2 text-[#AAB6C6] text-[15px] font-['Inter']">
                             <strong className="flex items-center gap-2 text-[#F5F7FA] text-sm font-semibold">
-  <Clock size={17} strokeWidth={2} className="text-[#F28C28]" />
-  Cooking Time:
-</strong>
-                            {recipe?.cooking_time_minutes ?? recipe?.cooking_time} mins
+                    <Clock size={17} strokeWidth={2} className="text-[#F28C28]" />
+                    Cooking Time:
+                    </strong>
+                    {recipe?.cooking_time_minutes ?? recipe?.cooking_time} minutes
                         </span>
 
                         <span className="flex flex-col gap-2 text-[#AAB6C6] text-[15px] font-['Inter']">
                            <strong className="flex items-center gap-2 text-[#F5F7FA] text-sm font-semibold">
-  <Users size={17} strokeWidth={2} className="text-[#F28C28]" />
-  Servings:
-</strong>
+                            <Users size={17} strokeWidth={2} className="text-[#F28C28]" />
+                            Servings:
+                            </strong>
                             {recipe?.servings}
                         </span>
 
                         <span className="flex flex-col gap-2 text-[#AAB6C6] text-[15px] font-['Inter']">
-                            <strong className="flex items-center gap-2 text-[#F5F7FA] text-sm font-semibold">
-  <Gauge size={17} strokeWidth={2} className="text-[#F28C28]" />
-  Difficulty:
-</strong>
-                            {recipe?.difficulty}
+                           <strong className="flex items-center gap-2 text-[#F5F7FA] text-sm font-semibold">
+                            <Gauge size={17} strokeWidth={2} className="text-[#F28C28]" />
+                            Difficulty:
+                            </strong>
+                        {recipe?.difficulty}
                         </span>
                     </div>
                 </div>
@@ -144,7 +144,7 @@ const RecipeDetails = () => {
             </div>
         ) : (
             <p className="text-sm text-[#AAB6C6]">
-                No cooking instructions available.
+                No instructions available.
             </p>
         )}
 
@@ -178,7 +178,7 @@ const RecipeDetails = () => {
                 focus-visible:outline-2 focus-visible:outline-[#FFAA4C] focus-visible:outline-offset-[3px] max-[600px]:w-full max-[600px]:mt-7 motion-reduce:transition-none"
                 onClick={() => navigate('/results')}
             >
-                Back to recipes
+                Back to Recipes
             </button>
 
         </div>

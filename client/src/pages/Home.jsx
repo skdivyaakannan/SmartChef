@@ -9,6 +9,7 @@ import { normalizeRecipeResponse } from '../utils/normalizeRecipe';
 import { ClipLoader } from 'react-spinners';
 import { ShoppingBasket,Utensils } from 'lucide-react';
 
+
  const EMPTY_RECIPES = [];
 const Home = () => {
    
@@ -16,6 +17,12 @@ const navigate = useNavigate();
 const dispatch = useDispatch();
 const ingredients = useSelector((state)=>state.recipe.ingredients);
 const homeExploreRecipes = useSelector((state)=>state.recipe?.homeExploreRecipes || EMPTY_RECIPES);
+
+
+
+
+
+
 
 const [ingredient,setIngredient] = useState('');
 const [ingredientError, setIngredientError] = useState('');
@@ -32,17 +39,24 @@ useEffect(() => {
             setExploreLoading(true);
 
             const response = await fetch(
-                'http://localhost:5000/api/recipes/explore/home'
+                'http://localhost:5000/api/recipes/explore/home',{
+                    method: 'POST',
+                    headers:{
+                        'Content-Type':'application/json'
+                    },
+                    
+                }
             );
 
             const data = await response.json();
+            console.log(data,'6 recipes');
             
             if (!response.ok) {
                 throw new Error(data.message || 'Failed to fetch recipes.');
             }
 
             const recipes = normalizeRecipeResponse(data);
-            console.log(recipes,"homepage 6 explore data");
+           
 
 
             dispatch(setHomeExploreRecipes(recipes));
@@ -57,7 +71,7 @@ useEffect(() => {
 
     fetchExploreRecipes();
 
-}, [homeExploreRecipes.length, dispatch]);
+}, [dispatch]);
 
 
 
@@ -74,7 +88,7 @@ const handleAddIngredient = () => {
     );
 
     if (exists) {
-        alert('This ingredient is already added!');
+        alert('This ingredient is already added.');
         setIngredient('');
         setIngredientError('');
         return;
@@ -93,7 +107,7 @@ const handleRemoveIngredient =(name)=>{
 
 const handleGenerateRecipes =async()=>{
     if(ingredients.length === 0){
-        alert('Please add atleast one ingredient!');
+        alert('Please enter an ingredient.');
         return;
     }
    try{
@@ -108,10 +122,11 @@ const handleGenerateRecipes =async()=>{
             })
         });
         const data = await response.json();
-        console.log(data,"generate button recipes");
+        console.log(data,"generate button")
+       
 
         if(!response.ok){
-            throw new Error(data.message || 'Failed to generate recipes.'); 
+            throw new Error(data.message || 'Failed to generate recipes.');
         }
         const normalizedRecipes = normalizeRecipeResponse(data);
         dispatch(clearRecipeData());
@@ -119,9 +134,15 @@ const handleGenerateRecipes =async()=>{
         dispatch(setRecipes(normalizedRecipes));
         navigate('/results');
 
-   }catch(error){
-    alert(error.message || 'Something went wrong. Please try again.');
-   }finally{
+   }catch (error) {
+    console.error('Recipe generation error:', error);
+
+    if (error instanceof TypeError) {
+        alert('Unable to connect to the server. Please try again later.');
+    } else {
+        alert(error.message || 'Something went wrong. Please try again.');
+    }
+}finally{
     setLoading(false);
    }
     
@@ -130,8 +151,8 @@ const handleGenerateRecipes =async()=>{
 
   return (
     <div className="w-full text-center mt-[42px] px-5 text-[#F5F7FA] max-[600px]:mt-[30px] max-[600px]:px-4">
-        <h1 className="font-['Playfair_Display'] text-[48px] font-bold leading-[58px] text-[#F5F7FA]  max-[600px]:text-[34px] max-[600px]:leading-[42px]">What's in your kitchen?</h1>
-        <p className="font-['Inter'] text-base leading-6 text-[#AAB6C6] mt-3 max-[600px]:text-sm max-[600px]:leading-[22px]">Enter the ingredients you have, and let AI create delicious recipes for you.</p>
+        <h1 className="font-['Playfair_Display'] text-[48px] font-bold leading-[58px] text-[#F5F7FA]  max-[600px]:text-[34px] max-[600px]:leading-[42px]">What can you cook today?</h1>
+        <p className="font-['Inter'] text-base leading-6 text-[#AAB6C6] mt-3 max-[600px]:text-sm max-[600px]:leading-[22px]">Enter your ingredients and discover delicious recipes.</p>
 
        
 <div className="flex flex-wrap justify-center items-center gap-[14px] mt-8 max-[600px]:gap-[10px]">
@@ -140,7 +161,7 @@ const handleGenerateRecipes =async()=>{
     placeholder:text-[#AAB6C6] focus:border-[#F28C28] focus:shadow-[0_0_0_4px_rgba(242,140,40,0.15)]
     max-[600px]:w-full max-[600px]:min-w-0 max-[600px]:h-[52px] max-[600px]:text-sm motion-reduce:transition-none"
         type='text'
-        placeholder='Enter an ingredient'
+        placeholder="Enter an ingredient..."
         value={ingredient}
         onChange={(e) => {
             setIngredient(e.target.value);
@@ -198,9 +219,11 @@ const handleGenerateRecipes =async()=>{
             focus-visible:outline-[3px] focus-visible:outline-solid focus-visible:outline-[#FFAA4C] focus-visible:outline-offset-4 max-[600px]:mt-9 max-[600px]:w-full max-[600px]:max-w-[280px] max-[600px]:h-[54px] max-[600px]:text-[15px] motion-reduce:transition-none"
             onClick={handleGenerateRecipes}
             disabled={loading}>
-                {loading ? 'Generating Recipes...':'Generate Recipes'}
+                {loading ? 'Generating...' : 'Generate Recipes'}
             </button>
-            <p className="block w-full mt-8 mx-auto text-center font-['Inter'] text-sm font-normal leading-5 text-[#AAB6C6]">Turn your ingredients into something delicious!</p>
+            <p className="block w-full mt-8 mx-auto text-center font-['Inter'] text-sm font-normal leading-5 text-[#AAB6C6]">
+                Add the ingredients you have available in your kitchen.
+                </p>
         </div>
         <div className="w-[calc(100%-48px)] max-w-[1120px] mt-16 mx-auto text-left max-[600px]:w-full max-[600px]:mt-[52px]" id='explore'>
     <div className="flex justify-between items-center gap-5">
@@ -213,7 +236,9 @@ const handleGenerateRecipes =async()=>{
   />
   Explore Recipes
 </h2>
-            <p className="font-['Inter'] text-base leading-6 text-[#AAB6C6] mt-3">Discover delicious recipes you can make with everyday ingredients.</p>
+            <p className="font-['Inter'] text-base leading-6 text-[#AAB6C6] mt-3">
+                Discover delicious recipes to try.
+                </p>
         </div>
 
         <button
@@ -247,7 +272,7 @@ const handleGenerateRecipes =async()=>{
         ))
     ) : (
        <p className="font-['Inter'] text-base leading-6 text-[#AAB6C6] mt-3">
-  No recipes available. Please try again later.
+  No recipes available right now.
 </p>
     )}
 </div>

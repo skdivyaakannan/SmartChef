@@ -9,6 +9,7 @@ const getGeminiClient = async()=>{
     return ai;
 };
 
+
 const generateWithGroq = async (prompt) => {
     const response = await fetch(
         'https://api.groq.com/openai/v1/chat/completions',
@@ -236,7 +237,11 @@ Return JSON in this format:
 
 
 
-const generateExploreRecipes = async (count = 6, type = 'home') => {
+
+const generateExploreRecipes = async (
+    count = 6,
+    type = 'home'
+) => {
 
     const isExplore = type === 'explore';
 
@@ -265,20 +270,21 @@ You are SmartChef, an AI cooking assistant.
 
 Generate exactly ${count} unique and delicious recipes.
 
-Include variety across:
-- Indian
-- Italian
-- Asian
-- Healthy meals
-- Snacks
-- Desserts
+RECIPE VARIETY:
+- Include a variety of Breakfast, Lunch, Dinner, Snacks, and Desserts.
+- Include recipes from different cuisines such as Indian, Italian, Chinese, Mexican, and other popular cuisines.
+- Include both traditional and modern dishes.
+- Avoid repeating recipes.
+- Ensure the recipes are diverse and not limited to one cuisine.
 
-Avoid repeating recipes.
+RECIPE QUALITY:
+- Keep recipes practical and suitable for home cooking.
+- Use commonly available ingredients wherever possible.
+- Provide realistic cooking times.
+- Make every recipe distinct.
 
 For each recipe, provide:
 ${recipeFields}
-
-Keep recipes practical and suitable for home cooking.
 
 Return valid JSON in this format:
 {
@@ -380,13 +386,19 @@ Return valid JSON in this format:
 
 const generateExploreSearchRecipes = async (searchTerm) => {
 
-    const prompt = `
+    
+const prompt = `
 You are SmartChef, an AI cooking assistant.
 
-Generate exactly 6 unique recipes related to this search term: "${searchTerm}".
+Analyze this search term: "${searchTerm}".
 
-Important:
-- Every recipe must be relevant to the search term.
+First determine whether the search term is related to food, cooking, recipes, ingredients, or a recognizable dish.
+
+Rules:
+- If the search term is meaningless, random text, or unrelated to food and cooking, return an empty recipes array.
+- Do not invent recipes for meaningless search terms.
+- If the search term is a valid food-related query, generate up to 6 unique relevant recipes.
+- Every generated recipe must genuinely match the search term.
 - Include different variations where appropriate.
 - Use practical recipes suitable for home cooking.
 - Do not generate unrelated recipes.
@@ -403,7 +415,7 @@ Return valid JSON in this format:
     "recipes": []
 }
 
-Return exactly 6 recipes.
+Return between 0 and 6 recipes.
 Return valid JSON only.
 Do not include Markdown or explanations.
 `;

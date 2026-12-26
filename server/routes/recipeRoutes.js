@@ -14,18 +14,19 @@ const router = express.Router();
 
 router.post('/generate', generateRecipes);
 
-router.post('/alternatives', generateIngredientAlternatives);
+
+router.post('/explore/home', generateHomeRecipes);
 
 
-router.get('/explore/home', generateHomeRecipes);
-
-
-router.get('/explore', generateExploreRecipes);
+router.post('/explore', generateExploreRecipes);
 
 
 router.post('/explore/details', generateExploreRecipeDetails);
 
 
 router.post('/explore/search', generateExploreSearchRecipes);
+
+
+router.post('/alternatives', generateIngredientAlternatives);
 
 module.exports = router;

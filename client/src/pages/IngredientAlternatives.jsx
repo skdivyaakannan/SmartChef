@@ -4,8 +4,10 @@ import { useSelector,useDispatch } from 'react-redux';
 import { updateSelectedRecipe} from '../redux/recipeSlice';
 import { ArrowLeftRight,RefreshCw,Sparkles,Lightbulb } from 'lucide-react';
 
-const IngredientAlternatives=()=>{
 
+const IngredientAlternatives=()=>{
+    
+    
     const navigate = useNavigate();
     const dispatch = useDispatch();
     
@@ -19,7 +21,7 @@ const IngredientAlternatives=()=>{
 
     const handleGenerateAlternatives = async()=>{
         if(!selectedIngredient){
-            alert('Please select an ingredient first.');
+            alert('Please select an ingredient.');
             return;
         }
         try{
@@ -47,7 +49,7 @@ const IngredientAlternatives=()=>{
             if(!response.ok){
                 throw new Error(data.message || 'Failed to generate alternatives.');
             }
-            console.log('Generated alternatives:', data.alternatives);
+            
             setAlternatives(data.alternatives);
         }catch(error){
             alert(error.message || 'Something went wrong.');
@@ -68,7 +70,7 @@ const IngredientAlternatives=()=>{
 </h1>
 
         <p className="font-['Inter'] text-sm leading-5 text-[#AAB6C6] mt-2">
-            Don't have an ingredient? No worries! Here are some alternatives you can use.
+            Find suitable ingredient substitutes for your recipe.
         </p>
         <section className="mt-14 max-[768px]:mt-10">
             <h2 className="flex items-center gap-2 font-['Playfair_Display'] text-[22px] font-bold leading-[30px] text-[#F5F7FA] mb-4">
@@ -77,7 +79,7 @@ const IngredientAlternatives=()=>{
     strokeWidth={2}
     className="shrink-0 text-[#F28C28]"
   />
-  Replace Ingredient
+  Replace an Ingredient
 </h2>
 
             <div className="w-full h-auto mt-6 p-0 bg-transparent border-0 rounded-none grid grid-cols-3 gap-4 max-[768px]:grid-cols-2 max-[768px]:gap-4 max-[480px]:grid-cols-1">
@@ -107,7 +109,7 @@ const IngredientAlternatives=()=>{
     }`}
   >
     {selectedIngredient === ingredientName
-      ? 'Selected ingredient'
+      ? 'Selected'
       : 'Click to replace'}
   </p>
 </div>
@@ -125,12 +127,12 @@ const IngredientAlternatives=()=>{
   Suggested Alternatives
 </h2>
             {selectedIngredient ?(
-                <p className="font-['Inter'] text-sm leading-[22px] text-[#AAB6C6] mt-2">Showing alternatives for: 
+                <p className="font-['Inter'] text-sm leading-[22px] text-[#AAB6C6] mt-2">Showing alternatives for 
                 <strong className="text-[#FFAA4C]">{selectedIngredient}
                     </strong>
                     </p>
                 ):(
-                    <p className="font-['Inter'] text-sm leading-[22px] text-[#AAB6C6] mt-2">Please select an ingredient to see its alternatives.</p>
+                    <p className="font-['Inter'] text-sm leading-[22px] text-[#AAB6C6] mt-2">Select an ingredient to find alternatives.</p>
                 )}
                 <button
                 className="mt-5 px-[26px] py-[13px] bg-[#F28C28] text-[#071323] border border-[#F28C28] rounded-lg font-['Inter'] text-sm font-semibold cursor-pointer transition-all duration-[250ms] ease-[ease] hover:enabled:bg-[#FFAA4C] hover:enabled:border-[#FFAA4C] hover:enabled:-translate-y-0.5 hover:enabled:shadow-[0_5px_14px_rgba(242,140,40,0.2)] disabled:bg-[#526071] disabled:border-[#526071] disabled:text-[#AAB6C6] disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#FFAA4C] focus-visible:outline-offset-[3px] max-[480px]:w-full motion-reduce:transition-none"
@@ -142,7 +144,9 @@ const IngredientAlternatives=()=>{
                {alternatives.map((item,index)=>(
                 <div 
                 tabIndex={0}
-                className="min-h-[174px] px-5 py-[22px] bg-[linear-gradient(145deg,#14243A,#101F33)] border border-[#35445A] rounded-xl cursor-pointer transition-all duration-[250ms] ease-[ease] hover:border-[#F28C28] hover:-translate-y-1 hover:shadow-[0_8px_22px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-[#FFAA4C] focus-visible:outline-offset-[3px] max-[480px]:min-h-[150px] motion-reduce:transition-none" 
+                className="min-h-[174px] px-5 py-[22px] bg-[linear-gradient(145deg,#14243A,#101F33)] border border-[#35445A] rounded-xl cursor-pointer transition-all duration-[250ms] ease-[ease] 
+                hover:border-[#F28C28] hover:-translate-y-1 hover:shadow-[0_8px_22px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-[#FFAA4C] focus-visible:outline-offset-[3px] max-[480px]:min-h-[150px] 
+                motion-reduce:transition-none" 
                 key={index}
                 onClick={()=>{
                     const updatedIngredients = recipeIngredients.map((ingredient) => {
@@ -170,7 +174,7 @@ const IngredientAlternatives=()=>{
                     <h3 className="font-['Inter'] text-[17px] font-semibold text-[#F5F7FA]">{item.name}</h3>
                     <p className="font-['Inter'] text-[13px] leading-5 text-[#C4CEDB] mt-[10px]">{item.reason}</p>
                     <span className="inline-block font-['Inter'] text-[11px] font-semibold text-[#FFAA4C] mt-4">
-                        {index === 0  ? 'Suggested Alternative' : 'Alternative'}
+                        {index === 0  ? 'Recommended' : 'Alternative'}
                     </span>
                 </div>
                ))}
@@ -186,8 +190,7 @@ const IngredientAlternatives=()=>{
   Why These Alternatives?
 </h2>
             <p className="max-w-[850px] font-['Inter'] text-sm leading-6 text-[#C4CEDB] mt-3">
-                These ingredients offer similar flavor, texture, or cooking properties,
-                helping you create a delicious recipe with what you have available.
+                These suggestions help you find suitable substitutes while maintaining the flavor and texture of your recipe.
 
             </p>
         </section>

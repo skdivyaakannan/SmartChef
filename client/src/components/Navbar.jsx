@@ -2,7 +2,9 @@ import { useState,useEffect } from 'react';
 import { Link,NavLink,useLocation } from 'react-router-dom';
 import {Heart,Menu,X,House,Compass,Info} from 'lucide-react';
 
-const Navbar = () => {
+
+const Navbar = ({isHome}) => {
+
 
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -47,14 +49,19 @@ useEffect(() => {
     "flex items-center gap-3 font-['Inter'] text-base font-medium text-[#AAB6C6] no-underline transition-colors duration-300 hover:text-[#F28C28]";
 
   return (
-    <nav className="relative flex items-center justify-between w-[1120px] max-w-[calc(100%-40px)] min-h-[72px] bg-[#101F33] border border-[#26364B] rounded-[12px] px-6 my-8 mx-auto transition-[background-color] duration-300 ease-[ease] max-[768px]:w-[calc(100%-24px)] max-[768px]:max-w-[calc(100%-24px)] max-[768px]:px-4 max-[768px]:my-4 max-[520px]:flex-row max-[520px]:h-[72px] max-[520px]:p-4">
+    <nav className={`relative flex items-center justify-between min-h-[72px] bg-[#101F33] border border-[#26364B] rounded-[12px] px-6 transition-[background-color] duration-300 ease-[ease]
+${isHome
+  ? 'w-[calc(100%-64px)] max-w-[1700px] my-0 mx-auto'
+  : 'w-[1120px] max-w-[calc(100%-40px)] my-8 mx-auto'
+}
+max-[768px]:px-4
+max-[768px]:my-4
+max-[520px]:flex-row
+max-[520px]:h-[72px]
+max-[520px]:p-4`}>
 
       
-      <Link
-        to="/"
-        className="flex items-center shrink-0"
-        onClick={closeMenu}
-      >
+      <Link to="/" className="flex items-center shrink-0" onClick={closeMenu}>
         <img
           src="/images/smartchef.png"
           alt="SmartChef"
@@ -66,7 +73,7 @@ useEffect(() => {
       <div className="flex items-center gap-8 max-[768px]:gap-[14px] max-[520px]:hidden">
 
        <NavLink to="/" end className={navLinkClass}>
-  {({ isActive }) => (
+      {({ isActive }) => (
     <>
       <House size={18} strokeWidth={1.8} className={iconClass} />
       Home
@@ -81,7 +88,7 @@ useEffect(() => {
 </NavLink>
 
       <NavLink to="/explore" className={navLinkClass}>
-  {({ isActive }) => (
+    {({ isActive }) => (
     <>
       <Compass size={18} strokeWidth={1.8} className={iconClass} />
       Explore Recipes
@@ -95,7 +102,7 @@ useEffect(() => {
   )}
 </NavLink>
 
-        <NavLink to="/favorites" className={navLinkClass}>
+  <NavLink to="/favorites" className={navLinkClass}>
   {({ isActive }) => (
     <>
       <Heart size={18} strokeWidth={1.8} className={iconClass} />
@@ -134,7 +141,7 @@ useEffect(() => {
       <button
         type="button"
         onClick={() => setMenuOpen(!menuOpen)}
-        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-label={menuOpen ? 'Close Navigation' : 'Open Navigation'}
         aria-expanded={menuOpen}
         className="hidden max-[520px]:flex items-center justify-center w-10 h-10 text-[#F5F7FA] bg-transparent border-none cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F28C28] rounded-md"
       >
@@ -144,7 +151,7 @@ useEffect(() => {
       
       <button
         type="button"
-        aria-label="Close navigation menu"
+        aria-label="Close Navigation"
         onClick={closeMenu}
         className={`hidden max-[520px]:block fixed inset-0 z-[100] bg-black/60 border-none transition-opacity duration-300 ${
           menuOpen
