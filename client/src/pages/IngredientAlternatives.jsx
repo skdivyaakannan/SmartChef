@@ -27,11 +27,13 @@ const IngredientAlternatives=()=>{
         try{
             setLoading(true);
 
-            const response = await fetch('http://localhost:5000/api/recipes/alternatives',{
-                method: 'POST',
-                headers:{
-                    'Content-Type': 'application/json'
-                },
+            const response = await fetch(
+    `${import.meta.env.VITE_API_URL}/api/recipes/alternatives`,
+    {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
                 body: JSON.stringify({
                     recipeName : recipe?.recipe_name,
                     selectedIngredient,

@@ -6,7 +6,7 @@ import { Bookmark } from 'lucide-react';
 const Favorites = () => {
  
   const favorites = useSelector((state) => state.recipe.favorites || []);
-  console.log(favorites,"favvv");
+
 
   return (
     <div className="w-full min-h-[80vh] px-[30px] py-10 text-center bg-[#071323] max-[600px]:px-4 max-[600px]:py-[30px]">

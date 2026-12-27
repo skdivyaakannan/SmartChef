@@ -28,15 +28,14 @@ useEffect(() => {
             setLoading(true);
 
             const response = await fetch(
-                'http://localhost:5000/api/recipes/explore',
-                {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                   
-                }
-            );
+    `${import.meta.env.VITE_API_URL}/api/recipes/explore`,
+    {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+    }
+);
 
             const data = await response.json();
             console.log(data, '15 recipes');
@@ -94,17 +93,17 @@ const handleAISearch = useCallback(async (term) => {
         setSearchLoading(true);
 
         const response = await fetch(
-            'http://localhost:5000/api/recipes/explore/search',
-            {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    searchTerm: term.trim()
-                })
-            }
-        );
+    `${import.meta.env.VITE_API_URL}/api/recipes/explore/search`,
+    {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            searchTerm: term.trim()
+        })
+    }
+);
 
         const data = await response.json();
 

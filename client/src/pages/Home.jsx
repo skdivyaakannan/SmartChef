@@ -39,14 +39,14 @@ useEffect(() => {
             setExploreLoading(true);
 
             const response = await fetch(
-                'http://localhost:5000/api/recipes/explore/home',{
-                    method: 'POST',
-                    headers:{
-                        'Content-Type':'application/json'
-                    },
-                    
-                }
-            );
+    `${import.meta.env.VITE_API_URL}/api/recipes/explore/home`,
+    {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+    }
+);
 
             const data = await response.json();
             console.log(data,'6 recipes');
@@ -112,15 +112,18 @@ const handleGenerateRecipes =async()=>{
     }
    try{
         setLoading(true);
-        const response = await fetch('http://localhost:5000/api/recipes/generate',{
-            method:'POST',
-            headers:{
-                'Content-Type' : 'application/json'
-            },
-            body: JSON.stringify({
-                ingredients : ingredients
-            })
-        });
+       const response = await fetch(
+    `${import.meta.env.VITE_API_URL}/api/recipes/generate`,
+    {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            ingredients: ingredients
+        })
+    }
+);
         const data = await response.json();
         console.log(data,"generate button")
        
