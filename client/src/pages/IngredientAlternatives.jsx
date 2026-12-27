@@ -129,8 +129,8 @@ const IngredientAlternatives=()=>{
   Suggested Alternatives
 </h2>
             {selectedIngredient ?(
-                <p className="font-['Inter'] text-sm leading-[22px] text-[#AAB6C6] mt-2">Showing alternatives for 
-                <strong className="text-[#FFAA4C]">{selectedIngredient}
+                <p className="font-['Inter'] text-sm leading-[22px] text-[#AAB6C6] mt-2">Showing alternatives for: 
+                <strong className="text-[#FFAA4C]"> {selectedIngredient}
                     </strong>
                     </p>
                 ):(
