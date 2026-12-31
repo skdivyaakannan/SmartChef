@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 const imageCache = new Map();
 const pendingRequests = new Map();
 
-const PLACEHOLDER_IMAGE = '/images/recipe-placeholder.png';
+const PLACEHOLDER_IMAGE = '/images/alternates.png';
 
 let rateLimitUntil = 0;
 
