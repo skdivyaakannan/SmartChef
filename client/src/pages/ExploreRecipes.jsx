@@ -18,6 +18,7 @@ const ExploreRecipes = () => {
     const [searchError,setSearchError] = useState('');
     const [exploreError, setExploreError] = useState('');
     const [searchApiError, setSearchApiError] = useState('');
+    const [searchPending, setSearchPending] = useState(false);
 
     
 
@@ -62,6 +63,7 @@ useEffect(() => {
 //search box api call
 
 const handleAISearch = useCallback(async (term) => {
+    setSearchPending(false);
     const searchValue = term.trim().toLowerCase();
 
     if (!searchValue) {
@@ -74,18 +76,6 @@ const handleAISearch = useCallback(async (term) => {
     setSearchApiError('');
 
     if (lastRequestedTerm.current === searchValue) return;
-
-    const matchingRecipes = recipes.filter((recipe) =>
-        (recipe.recipe_name || '')
-            .toLowerCase()
-            .includes(searchValue)
-    );
-
-    if (matchingRecipes.length > 0) {
-        setSearchResults(null);
-        lastRequestedTerm.current = searchValue;
-        return;
-    }
 
     lastRequestedTerm.current = searchValue;
 
@@ -186,9 +176,12 @@ return (
                     placeholder="Search recipes..."
                     value={searchTerm || ''}
                     onChange={(e) => {
+                        const value = e.target.value;
+
                         setSearchTerm(e.target.value);
                         setSearchResults(null);
                         setSearchError('');
+                         setSearchPending(!!value.trim());
                         lastRequestedTerm.current = '';
                     }}
                     onKeyDown={(e) => {
@@ -249,12 +242,12 @@ return (
         </p>
     </div>
 
-) : searchLoading ? (
+) : searchLoading || searchPending ? (
 
     <div className="col-span-full flex flex-col items-center justify-center gap-[14px] min-h-[250px] text-center">
-        <p className="text-[#F5F7FA] font-['Inter'] text-lg font-bold m-0">
-            No matching recipes found.
-        </p>
+       <p className="text-[#F5F7FA] font-['Inter'] text-lg font-bold m-0">
+        Searching for recipes...
+       </p>
 
         <span className="text-[#AAB6C6] font-['Inter'] text-[15px] text-center">
             Generating recipe suggestions...
@@ -284,7 +277,7 @@ return (
 ) : (
 
     <div className="col-span-full text-center text-[#AAB6C6]">
-        <p>No recipes found.</p>
+        <p>No recipes found for this search. Please try another recipe name.</p>
     </div>
 
 )}
